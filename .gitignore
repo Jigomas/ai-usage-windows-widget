@@ -1,0 +1,7 @@
+# Local data and credentials
+usage-cache.json
+vscode-claude-status-cache.json
+.credentials.json
+.env
+.env.*
+*.log

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="190" viewBox="0 0 560 190" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Usage for Rainmeter</title>
+  <desc id="desc">Reconstructed taskbar preview with demo usage of 38 percent over 5 hours and 67 percent over 7 days.</desc>
+  <rect width="560" height="190" rx="18" fill="#171a20"/>
+  <text x="24" y="38" fill="#f1f3fa" font-family="system-ui,sans-serif" font-size="21" font-weight="700">Claude Usage</text>
+  <text x="24" y="61" fill="#aeb8ca" font-family="system-ui,sans-serif" font-size="13">Rainmeter · Windows taskbar · demo data</text>
+  <rect x="24" y="82" width="512" height="84" rx="10" fill="#24262b"/>
+  <g font-family="monospace" font-size="16">
+    <g fill="#89d185">
+      <text x="44" y="115">5h</text><rect x="85" y="103" width="162" height="12" fill="#48484b"/>
+      <rect x="85" y="103" width="62" height="12"/><text x="259" y="115">38%</text>
+    </g>
+    <g fill="#cca700">
+      <text x="44" y="144">7d</text><rect x="85" y="132" width="162" height="12" fill="#48484b"/>
+      <rect x="85" y="132" width="109" height="12"/><text x="259" y="144">67%</text>
+    </g>
+    <text x="474" y="130" fill="#cfd5df">12:30</text>
+  </g>
+</svg>
