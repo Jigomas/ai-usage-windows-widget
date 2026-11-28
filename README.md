@@ -20,7 +20,7 @@
 
 ## Быстрый старт: Rainmeter
 
-1. Установите [Rainmeter](https://www.rainmeter.net/) и скопируйте `ClaudeUsage.ini`, `ClaudeUsage.lua` и `ClaudeUsagePct.lua` в папку скинов Rainmeter, обычно `Documents/Rainmeter/Skins/ClaudeUsage/`.
+1. Установите [Rainmeter](https://www.rainmeter.net/) и скопируйте `ClaudeUsage.ini`, `ClaudeUsage.lua`, `ClaudeUsagePct.lua`, `ClaudeUsageCache.lua` и `json.lua` в папку скинов Rainmeter, обычно `Documents/Rainmeter/Skins/ClaudeUsage/`.
 2. Создайте рядом с ними файл `usage-cache.json` с примером ниже **или** задайте путь к существующему кэшу в `CachePath` (раздел `[Variables]` в `ClaudeUsage.ini`).
 3. В Rainmeter нажмите **Refresh all**, затем загрузите **ClaudeUsage.ini**. При необходимости настройте `WindowX` и `WindowY` под разрешение экрана и положение панели задач.
 
@@ -38,6 +38,8 @@
 }
 ```
 
-Полоски зелёные до 50%, жёлтые с 50% и красные с 90%. При 100% вместо процента виджет показывает время до сброса, если оно известно. Если кэш не найден, проверьте `CachePath` и доступ к файлу из Windows.
+Полоски зелёные до 50%, жёлтые с 50% и красные с 90%. При 100% вместо процента виджет показывает время до сброса, если оно известно. `no data` означает отсутствующее или некорректное значение, `stale` — окно с уже прошедшим сроком сброса. Если кэш не найден, проверьте `CachePath` и доступ к файлу из Windows.
 
 **Автообновление:** для живых процентов нужен отдельный сборщик, который обновляет JSON. Он не входит в этот репозиторий. Не публикуйте свой рабочий кэш, токены или файлы учётных данных.
+
+Декодер JSON: [rxi/json.lua 0.1.2](https://github.com/rxi/json.lua/tree/v0.1.2), MIT.

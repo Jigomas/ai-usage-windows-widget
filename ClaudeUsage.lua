@@ -36,48 +36,21 @@ local function trailingFor(percent, resetEpoch)
     return string.format("%d%%", percent)
 end
 
+local cache
+function Initialize()
+    cache = dofile(SKIN:GetVariable("CURRENTPATH") .. "ClaudeUsageCache.lua")
+end
+
 function Update()
-    local selfName = "?"
-    if SELF and SELF.GetOption then selfName = SELF:GetOption("Mode", "?") end
-
-    local pct5h, pct7d, reset5h, reset7d, status = 0, 0, nil, nil, "no data"
-
-    local f = io.open(SKIN:GetVariable("CachePath"), "r")
-    if f then
-        local content = f:read("*a")
-        f:close()
-        local u5h = tonumber(content:match('"utilization5h"%s*:%s*([%d%.]+)')) or 0
-        local u7d = tonumber(content:match('"utilization7d"%s*:%s*([%d%.]+)')) or 0
-        reset5h = tonumber(content:match('"reset5hAt"%s*:%s*(%d+)'))
-        reset7d = tonumber(content:match('"reset7dAt"%s*:%s*(%d+)'))
-        status = content:match('"limitStatus"%s*:%s*"([%a]+)"') or "unknown"
-        pct5h = math.floor(u5h * 100 + 0.5)
-        pct7d = math.floor(u7d * 100 + 0.5)
-
+    local mode = SELF:GetOption("Mode", "")
+    local period = mode:sub(-2)
+    local pct, problem, reset, status = cache.read(period)
+    if mode:match("^Label") then return period end
+    if mode:match("^Color") then
+        return problem and "159,166,178,255" or colorFor(pct, status)
     end
-
-    _G.gStatus = status
-    _G.gPct5h, _G.gPct7d = pct5h, pct7d
-    _G.gColor5h = colorFor(pct5h, status)
-    _G.gColor7d = colorFor(pct7d, status)
-    _G.gTrailing5h = trailingFor(pct5h, reset5h)
-    _G.gTrailing7d = trailingFor(pct7d, reset7d)
-
-    local result
-    if selfName == "Pct7d" then result = pct7d
-    elseif selfName == "Pct5h" then result = pct5h
-    elseif selfName == "Color5h" then result = gColor5h
-    elseif selfName == "Color7d" then result = gColor7d
-    elseif selfName == "Trailing5h" then result = gTrailing5h
-    elseif selfName == "Trailing7d" then result = gTrailing7d
-    elseif selfName == "Label5h" then
-        result = (status == "no data") and "no cache" or "5h"
-    elseif selfName == "Label7d" then
-        result = (status == "no data") and "" or "7d"
-    else
-        result = pct5h
+    if mode:match("^Trailing") then
+        return problem or trailingFor(pct, reset)
     end
-
-
-    return result
+    return pct or 0
 end
